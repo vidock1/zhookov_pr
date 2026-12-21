@@ -1,0 +1,47 @@
+# План коммитов (выполнять по порядку в папке проекта)
+# Перед началом: git init -b main
+# Промежуточные коммиты до "build:" могут не собираться — это нормально для истории.
+# Файл commit_plan.txt в репозиторий добавлять не нужно.
+
+git add .gitignore
+git commit -m "chore: add .gitignore"
+
+git add logic/tetris.lua
+git commit -m "feat(logic): tetris rules in Lua (pieces, rotation, line clearing, levels)"
+
+git add src/game.h src/game.cpp
+git commit -m "feat(core): C++ wrapper around the Lua VM (host.fill, state getters)"
+
+git add CMakeLists.txt
+git commit -m "build: CMake project, Lua via FetchContent, embedded script"
+
+git add src/term_main.cpp
+git commit -m "feat(app): terminal frontend (ANSI colors, keyboard input) without external libraries"
+
+git add src/main.cpp
+git commit -m "feat(app): optional SDL2 window frontend and Emscripten main loop"
+
+git add tests/check.h tests/unit_tests.cpp
+git commit -m "test: unit tests for game rules"
+
+git add tests/property_tests.cpp
+git commit -m "test: property-based tests (invariants, cell conservation, determinism, frozen finished game)"
+
+git add build.ps1 build.bat build.sh Makefile .vscode
+git commit -m "build: one-command scripts for Windows and Unix, Makefile, VS Code tasks"
+
+git add portable.ps1 play.bat
+git commit -m "build: zero-install Windows build with a portable Zig toolchain"
+
+git add web.ps1 web.bat web.sh
+git commit -m "build: one-click web version (portable Emscripten, local server, browser)"
+
+git add .github/workflows/ci.yml
+git commit -m "ci: build and test on Linux, Windows (VS and portable, x64/x86) and Web"
+
+git add README.md
+git commit -m "docs: readme with rules, architecture, platforms, build and test instructions"
+
+# Публикация (создайте ПУБЛИЧНЫЙ репозиторий на GitHub):
+git remote add origin https://github.com/<ваш_логин>/<имя_репозитория>.git
+git push -u origin main
